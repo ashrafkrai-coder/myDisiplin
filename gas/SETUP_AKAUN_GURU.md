@@ -9,6 +9,7 @@ jadi Google Sheet boleh dijadikan **peribadi**.
 |---|---|---|
 | Guru | Terus aktif | **Rekod Kes Baru sahaja** (termasuk muat naik gambar bukti) |
 | Guru Disiplin | `menunggu` kelulusan pentadbir | Semua: Utama, Rekod Kes, Senarai Kes, Dashbord, Profil Murid, tukar status, lihat gambar bukti |
+| Kaunselor | `menunggu` kelulusan pentadbir | Sama seperti Guru Disiplin |
 | PK HEM | `menunggu` kelulusan pentadbir | Sama seperti Guru Disiplin |
 | Pengetua | `menunggu` kelulusan pentadbir | Sama seperti Guru Disiplin |
 
@@ -28,20 +29,20 @@ Had akses dikuatkuasakan di pelayan (Apps Script), bukan sekadar disembunyikan p
 3. **Deploy → Manage deployments → Edit (ikon pensel) → Version: New version → Deploy.** Gunakan deployment sedia ada supaya URL kekal.
    Menyimpan sahaja TIDAK mencukupi: URL aplikasi menjalankan versi yang di-deploy, bukan kod dalam editor.
    Kali pertama gambar bukti dimuat naik, Google akan meminta kebenaran Drive. Pemilik skrip perlu benarkan.
-4. **Semak:** buka URL Web App dalam pelayar. Ia mesti memaparkan `"versi":"2026-11-18.4"` dan `"tiada":[]`.
+4. **Semak:** buka URL Web App dalam pelayar. Ia mesti memaparkan `"versi":"2026-12-01.1"` dan `"tiada":[]`.
    Jika `versi` tiada atau berbeza, deploy belum dibuat dengan kod terkini. Jika `tiada` menyenaraikan nama fungsi, kod tidak ditampal sepenuhnya.
 
 ## B. Akaun sedia ada
 
 - Tab `guru` mendapat lajur baharu `peranan` secara automatik. Akaun lama tanpa peranan dikira **Guru**.
-- Untuk menaikkan peranan akaun sedia ada: taip `Guru Disiplin`, `PK HEM` atau `Pengetua` dalam lajur `peranan`. Berkuat kuasa dalam 5 minit.
+- Untuk menaikkan peranan akaun sedia ada: taip `Guru Disiplin`, `Kaunselor`, `PK HEM` atau `Pengetua` dalam lajur `peranan`. Berkuat kuasa dalam 5 minit.
 - Semua pengguna perlu log masuk semula sekali selepas kemas kini ini.
 
 ## Pengurusan akaun (tab `guru`)
 
 | Tindakan | Cara |
 |---|---|
-| Luluskan Guru Disiplin / PK HEM / Pengetua | Tukar `status` daripada `menunggu` kepada `aktif` |
+| Luluskan Guru Disiplin / Kaunselor / PK HEM / Pengetua | Tukar `status` daripada `menunggu` kepada `aktif` |
 | Tukar peranan | Ubah lajur `peranan` (dropdown) |
 | Nyahaktifkan pengguna | Tukar lajur `status` kepada `tidak aktif`. Berkuat kuasa dalam 5 minit. |
 | Aktifkan semula | Tukar `status` kepada `aktif` |
@@ -55,7 +56,7 @@ Kata laluan disimpan sebagai hash bergaram. Lima percubaan gagal mengunci userna
 - Dalam **Rekod Kes Baru → Butiran Kes**, tekan **Ambil Gambar** (kamera) atau **Pilih dari Galeri**. Maksimum 3 gambar bagi setiap kes.
   Gambar dikecilkan (maksimum 1280px, JPEG) sebelum dihantar.
 - Gambar disimpan dalam folder Drive peribadi `myDisiplin Bukti Kes`. ID fail ditulis dalam lajur `bukti` tab "Rekod kes baru".
-- Hanya Guru Disiplin, PK HEM dan Pengetua boleh melihatnya: **Senarai Kes → Lihat Gambar Bukti**.
+- Hanya Guru Disiplin, Kaunselor, PK HEM dan Pengetua boleh melihatnya: **Senarai Kes → Lihat Gambar Bukti**.
 - Lajur `dicipta_oleh` merekod username yang menaip setiap kes.
 
 ## Uji sambungan
@@ -67,7 +68,7 @@ Setiap baris bertanda `LULUS` atau `GAGAL` dengan sebabnya.
 ## Foto murid
 
 - Dalam **Profil Murid**, pilih murid, kemudian tekan **Ambil Foto** (kamera) atau **Muat Naik Foto** (galeri). **Padam Foto** untuk membuang.
-- Hanya Guru Disiplin, PK HEM dan Pengetua boleh melihat, memuat naik atau memadam foto.
+- Hanya Guru Disiplin, Kaunselor, PK HEM dan Pengetua boleh melihat, memuat naik atau memadam foto.
 - Foto dipotong segi empat dan dikecilkan (320×320, JPEG) sebelum dihantar, kemudian disimpan dalam folder Drive peribadi `myDisiplin Foto Murid`.
   ID fail disimpan dalam Script Properties (`photo_<No KP>`). Foto lama daripada versi terdahulu dipaparkan semula secara automatik.
 
@@ -76,5 +77,5 @@ Setiap baris bertanda `LULUS` atau `GAGAL` dengan sebabnya.
 - Isi lajur **NO. TELEFON IBU BAPA** (lajur E) dalam tab `data`. Lajur ini berformat teks supaya sifar di hadapan tidak hilang.
   Lebih daripada satu nombor boleh dipisahkan dengan `/`, contohnya `012-3456789 / 019-8765432`.
 - Nombor dipaparkan dalam kad Profil Murid, dengan butang **Panggil** dan **WhatsApp**.
-- Hanya Guru Disiplin, PK HEM dan Pengetua boleh melihatnya. Guru biasa tidak lagi boleh membaca tab `data` secara penuh;
+- Hanya Guru Disiplin, Kaunselor, PK HEM dan Pengetua boleh melihatnya. Guru biasa tidak lagi boleh membaca tab `data` secara penuh;
   carian murid dalam Rekod Kes Baru menggunakan senarai tanpa nombor telefon.

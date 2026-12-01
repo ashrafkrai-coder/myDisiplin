@@ -3,8 +3,8 @@
   // Single Apps Script endpoint for the whole app.
   const ENDPOINT = "https://script.google.com/macros/s/AKfycbyxYslWAf_kAZpUumGyX9PuQ3shroMkDwSrbRiinIhu_X3hn9fkldOSwb6lW-abdAbf/exec";
   // Roles. A plain "Guru" may only record cases; the server enforces this, the app just hides what it cannot use.
-  const ROLES = ["Guru", "Guru Disiplin", "PK HEM", "Pengetua"];
-  const STAFF_ROLES = ["Guru Disiplin", "PK HEM", "Pengetua"];
+  const ROLES = ["Guru", "Guru Disiplin", "Kaunselor", "PK HEM", "Pengetua"];
+  const STAFF_ROLES = ["Guru Disiplin", "Kaunselor", "PK HEM", "Pengetua"];
   // A Guru may open only these pages; every other page is for Guru Disiplin, PK HEM and Pengetua.
   const GURU_PAGES = ["rekod-kes-baru.html", "login.html", "offline.html"];
   const GURU_HOME = "rekod-kes-baru.html";
@@ -232,7 +232,7 @@
       const staff = STAFF_ROLES.includes(role);
       if (roleHint) {
         roleHint.textContent = !role
-          ? "Guru: rekod kes sahaja. Guru Disiplin, PK HEM, Pengetua: akses penuh selepas diluluskan pentadbir."
+          ? "Guru: rekod kes sahaja. Guru Disiplin, Kaunselor, PK HEM, Pengetua: akses penuh selepas diluluskan pentadbir."
           : staff
             ? role + ": akses penuh (rekod, senarai kes, dashbord, profil murid). Akaun boleh digunakan selepas diluluskan oleh pentadbir."
             : "Guru: boleh merekod kes disiplin sahaja. Akaun terus boleh digunakan.";

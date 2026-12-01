@@ -1,7 +1,7 @@
 /* Student picker by class. No student photos.
    - Record page (rekod-kes-baru.html): uses the form's own Tingkatan and Kelas dropdowns, lists that
      class's students, and fills Nama and No KP when one is tapped.
-   - Profile page (profil-murid.html, Guru Disiplin / PK HEM / Pengetua): has its own Tingkatan and Kelas
+   - Profile page (profil-murid.html, Guru Disiplin / Kaunselor / PK HEM / Pengetua): has its own Tingkatan and Kelas
      dropdowns and opens the student's discipline history. */
 (() => {
   'use strict';

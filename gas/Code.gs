@@ -9,7 +9,7 @@ const DEFAULT_SHEET_ID = '1n3_wQUNOO1iW8mFc-etoncKfuda4Ce94pusKv6s2vRs';
 const DEFAULT_TAB_NAME = 'Rekod kes baru';
 const STUDENT_TAB_NAME = 'data';
 // Tabs the app may read through sheet_table. The 'guru' tab (password hashes) is deliberately absent.
-// The case tab is readable by Guru Disiplin, PK HEM and Pengetua only.
+// The case tab is readable by Guru Disiplin, Kaunselor, PK HEM and Pengetua only.
 const READABLE_TABS = [STUDENT_TAB_NAME, DEFAULT_TAB_NAME];
 // The student tab holds parents' phone numbers, so a plain Guru reads students through student_list instead.
 const STAFF_ONLY_TABS = [DEFAULT_TAB_NAME, STUDENT_TAB_NAME];
@@ -37,7 +37,7 @@ function doPost(e) {
     }
     if (action === 'append') return jsonResponse_(appendCase_(payload, user));
 
-    // --- Guru Disiplin, PK HEM and Pengetua only ---
+    // --- Guru Disiplin, Kaunselor, PK HEM and Pengetua only ---
     requireStaff_(user);
     if (action === 'student_cases') return jsonResponse_(studentCases_(payload.noKp));
     if (action === 'student_photo_save') return jsonResponse_(saveStudentPhoto_(payload));
@@ -80,7 +80,7 @@ function mesejRalat_(error) {
 
 // Version of the server code. Opening the web app URL in a browser shows it, together with a check that
 // every part of the code is present, so a half-pasted or not-yet-deployed script is easy to spot.
-var VERSI_PELAYAN = '2026-11-18.4';
+var VERSI_PELAYAN = '2026-12-01.1';
 var FUNGSI_WAJIB = ['registerGuru_', 'loginGuru_', 'requireSession_', 'studentList_', 'lateCount_', 'studentCases_',
   'validateEvidence_', 'saveEvidence_', 'caseEvidence_', 'studentPhoto_', 'saveStudentPhoto_', 'deleteStudentPhoto_', 'ujiSambungan'];
 
@@ -219,9 +219,9 @@ var FAIL_WINDOW_SECONDS = 900;
 // Roles. 'Guru' may only record new cases and is active as soon as it registers. The other roles also
 // see case lists, the dashboard and student profiles, so their accounts start as 'menunggu' (pending)
 // until an admin sets the status to 'aktif' in the 'guru' tab.
-var ROLES = ['Guru', 'Guru Disiplin', 'PK HEM', 'Pengetua'];
+var ROLES = ['Guru', 'Guru Disiplin', 'Kaunselor', 'PK HEM', 'Pengetua'];
 var DEFAULT_ROLE = 'Guru';
-var STAFF_ROLES = ['Guru Disiplin', 'PK HEM', 'Pengetua'];
+var STAFF_ROLES = ['Guru Disiplin', 'Kaunselor', 'PK HEM', 'Pengetua'];
 var STATUS_ACTIVE = 'aktif';
 var STATUS_PENDING = 'menunggu';
 // Registration is open, so cap it to slow down automated sign-ups.
@@ -402,7 +402,7 @@ function requireSession_(payload) {
   return { username: info.u, nama: info.n, peranan: normalizeRole_(role) || DEFAULT_ROLE };
 }
 
-// Guru Disiplin, PK HEM and Pengetua only.
+// Guru Disiplin, Kaunselor, PK HEM and Pengetua only.
 function requireStaff_(user) {
   if (!isStaffRole_(user.peranan)) {
     throw authError_('Akses ini hanya untuk ' + STAFF_ROLES.join(', ') + '. Guru hanya boleh merekod kes.', 'ROLE');
@@ -477,7 +477,7 @@ function lateCount_(noKp) {
   }).length;
 }
 
-// Profile: the student plus their discipline records. Guru Disiplin, PK HEM and Pengetua only.
+// Profile: the student plus their discipline records. Guru Disiplin, Kaunselor, PK HEM and Pengetua only.
 function studentCases_(noKp) {
   var key = icKey_(noKp);
   var student = studentList_(true).filter(function (s) { return s.noKp === key; })[0];
@@ -558,7 +558,7 @@ function caseEvidence_(rowNumber) {
 
 // ===================== 4b. Foto murid =====================
 
-// Student photos: Guru Disiplin, PK HEM and Pengetua only. One private JPEG per student in a Drive folder;
+// Student photos: Guru Disiplin, Kaunselor, PK HEM and Pengetua only. One private JPEG per student in a Drive folder;
 // Script Properties map 'photo_<noKp>' to its file ID (the same keys the earlier photo feature used, so
 // photos saved before are picked up again).
 var MAX_PHOTO_CHARS = 150000; // data URI length, about 110 KB of JPEG
@@ -682,7 +682,7 @@ function ujiSambungan() {
     rows.forEach(function (r) { var role = normalizeRole_(r[7]) || DEFAULT_ROLE + ' (kosong)'; count[role] = (count[role] || 0) + 1; });
     lulus('Akaun: ' + rows.length + ' — ' + Object.keys(count).map(function (k) { return k + ': ' + count[k]; }).join(', '));
     if (!rows.some(function (r) { return isStaffRole_(normalizeRole_(r[7])) && String(r[4]).toLowerCase() === STATUS_ACTIVE; })) {
-      gagal('Tiada akaun aktif Guru Disiplin / PK HEM / Pengetua. Isi lajur "peranan" dalam tab guru.');
+      gagal('Tiada akaun aktif Guru Disiplin / Kaunselor / PK HEM / Pengetua. Isi lajur "peranan" dalam tab guru.');
     }
     var pending = rows.filter(function (r) { return String(r[4]).toLowerCase() === STATUS_PENDING; });
     if (pending.length) {
